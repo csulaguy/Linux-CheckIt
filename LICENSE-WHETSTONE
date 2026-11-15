@@ -1,0 +1,18 @@
+Whetstone benchmark algorithm attribution
+
+Original concept: Brian Wichmann (National Physical Laboratory).
+Original benchmark: Harold Curnow, CCTA (1972); Curnow and Wichmann,
+"A Synthetic Benchmark", The Computer Journal 19(1), February 1976.
+Relevant later reference: Rich Painter, Painter Engineering, Inc.,
+C Converted Whetstone Double Precision Benchmark v1.2 (1998).
+https://netlib.org/benchmark/whetstone.c
+
+The self-contained code in src/bench.c uses an independently adapted version
+of the historically documented Whetstone workload with separate native x87
+math functions; it is not a byte-for-byte reproduction of the netlib C file.
+The benchmark should not be represented as rigorously comparable with
+CheckIt results, nor as an exact conforming copy of the 1998 version.
+
+The application code for this independently written adaptation is released
+under MIT terms (LICENSE); this attribution is included to preserve the
+history and method provenance.
