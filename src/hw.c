@@ -107,7 +107,7 @@ void dump_vga_regs(void){int i,j;u16 crt;u8 misc,save;char t[8];
  * (0,1 = 256K, 2 = 512K, 3 = 1M), valid only while PR5 (GR 0Fh) low bits = 5 (extended regs unlocked). */
 void wd_decode(const u8 id[15],u8 pr5,u8 pr1,char *name,int nmax,char *vram,int vmax){int n=7;
     name[0]=0;
-    if(!(id[0]=='W'&&id[1]=='D'&&id[2]=='9'&&id[3]=='0'&&id[4]=='C'))return;
+    if(!(id[0]=='W'&&id[1]=='D'&&id[2]=='9'&&id[3]>='0'&&id[3]<='9'&&id[4]=='C'))return;   /* WD90C24A (755C), WD92C24A (755CE) */
     if(id[7]>='A'&&id[7]<='Z'&&id[8]=='R')n=8;
     {int i;for(i=0;i<n&&i<nmax-1;i++)name[i]=(char)id[i];name[n<nmax-1?n:nmax-1]=0;}
     if(id[n]=='R'&&id[n+1]=='E'&&id[n+2]=='V'&&id[n+3]>='A'&&id[n+3]<='Z'){
